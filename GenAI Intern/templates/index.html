@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopify Store Insights-Fetcher</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header -->
+      <header class="header">
+        <div class="container">
+          <div class="logo">
+            <i class="fas fa-store"></i>
+            <h1>Shopify Insights Fetcher</h1>
+          </div>
+          <nav class="nav">
+            <a href="#home" class="nav-link active" data-tab="home">
+              <i class="fas fa-home"></i>
+              Home
+            </a>
+            <a href="#analyze" class="nav-link" data-tab="analyze">
+              <i class="fas fa-search"></i>
+              Analyze Store
+            </a>
+            <a href="#competitors" class="nav-link" data-tab="competitors">
+              <i class="fas fa-chart-line"></i>
+              Competitors
+            </a>
+            <a href="#results" class="nav-link" data-tab="results">
+              <i class="fas fa-chart-bar"></i>
+              Results
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main">
+        <!-- Home Tab -->
+        <section id="home" class="tab-content active">
+          <div class="container">
+            <div class="hero">
+              <div class="hero-content">
+                <h2>Unlock Shopify Store Insights</h2>
+                <p>
+                  Comprehensive analysis of Shopify stores with AI-powered
+                  insights
+                </p>
+                <div class="features-grid">
+                  <div class="feature-card">
+                    <i class="fas fa-box"></i>
+                    <h3>Product Catalog</h3>
+                    <p>Complete product listings and hero products</p>
+                  </div>
+                  <div class="feature-card">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Policies & FAQs</h3>
+                    <p>Extract store policies and customer FAQs</p>
+                  </div>
+                  <div class="feature-card">
+                    <i class="fas fa-share-alt"></i>
+                    <h3>Social Media</h3>
+                    <p>Discover social media presence</p>
+                  </div>
+                  <div class="feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Competitor Analysis</h3>
+                    <p>AI-powered competitive intelligence</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Analyze Tab -->
+        <section id="analyze" class="tab-content">
+          <div class="container">
+            <div class="form-section">
+              <div class="form-card">
+                <h2><i class="fas fa-search"></i> Analyze Shopify Store</h2>
+                <form id="analyzeForm" class="analyze-form">
+                  <div class="form-group">
+                    <label for="storeUrl">Store URL</label>
+                    <input
+                      type="url"
+                      id="storeUrl"
+                      name="website_url"
+                      placeholder="https://example-store.myshopify.com"
+                      required
+                    />
+                    <small>Enter the full URL of the Shopify store</small>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="checkbox-label">
+                        <input
+                          type="checkbox"
+                          id="deepAnalysis"
+                          name="deep_analysis"
+                          checked
+                        />
+                        <span class="checkmark"></span>
+                        Deep Analysis (AI Insights)
+                      </label>
+                    </div>
+                    <div class="form-group">
+                      <label class="checkbox-label">
+                        <input
+                          type="checkbox"
+                          id="includeCompetitors"
+                          name="include_competitors"
+                        />
+                        <span class="checkmark"></span>
+                        Include Competitor Analysis
+                      </label>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn-primary">
+                    <i class="fas fa-rocket"></i>
+                    Start Analysis
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Competitors Tab -->
+        <section id="competitors" class="tab-content">
+          <div class="container">
+            <div class="form-section">
+              <div class="form-card">
+                <h2><i class="fas fa-chart-line"></i> Competitor Analysis</h2>
+                <form id="competitorForm" class="analyze-form">
+                  <div class="form-group">
+                    <label for="competitorUrl">Main Store URL</label>
+                    <input
+                      type="url"
+                      id="competitorUrl"
+                      name="website_url"
+                      placeholder="https://your-store.myshopify.com"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="maxCompetitors">Max Competitors</label>
+                      <select id="maxCompetitors" name="max_competitors">
+                        <option value="3">3 Competitors</option>
+                        <option value="5" selected>5 Competitors</option>
+                        <option value="10">10 Competitors</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="analysisDepth">Analysis Depth</label>
+                      <select id="analysisDepth" name="analysis_depth">
+                        <option value="basic">Basic</option>
+                        <option value="detailed" selected>Detailed</option>
+                        <option value="comprehensive">Comprehensive</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn-primary">
+                    <i class="fas fa-search"></i>
+                    Find Competitors
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Results Tab -->
+        <section id="results" class="tab-content">
+          <div class="container">
+            <div id="resultsContainer">
+              <div class="empty-state">
+                <i class="fas fa-chart-bar"></i>
+                <h3>No Analysis Results Yet</h3>
+                <p>Start by analyzing a Shopify store to see results here</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Loading Overlay -->
+      <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-content">
+          <div class="spinner"></div>
+          <h3>Analyzing Store...</h3>
+          <p id="loadingMessage">This may take a few moments</p>
+        </div>
+      </div>
+
+      <!-- Notification -->
+      <div id="notification" class="notification">
+        <div class="notification-content">
+          <i class="notification-icon"></i>
+          <span class="notification-message"></span>
+          <button class="notification-close">&times;</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
